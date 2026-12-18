@@ -1,0 +1,10 @@
+.env
+langgraph_env3/
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+travel_plans/
+eval/results/
+_old_version/

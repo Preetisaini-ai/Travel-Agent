@@ -1,0 +1,362 @@
+[
+ {
+  "id": "q01",
+  "query": "Plan a 7 day trip to Manali from Delhi in 10000 budget",
+  "gold": {
+   "origin": "Delhi",
+   "destination": "Manali",
+   "days": 7,
+   "budget_inr": 10000,
+   "travelers": 1,
+   "needs_flight": false
+  }
+ },
+ {
+  "id": "q02",
+  "query": "5-day Kedarnath yatra from Delhi for 2 people under 30k",
+  "gold": {
+   "origin": "Delhi",
+   "destination": "Kedarnath",
+   "days": 5,
+   "budget_inr": 30000,
+   "travelers": 2,
+   "needs_flight": false
+  }
+ },
+ {
+  "id": "q03",
+  "query": "4 days in Manali for a couple, budget 25000",
+  "gold": {
+   "origin": "Delhi",
+   "destination": "Manali",
+   "days": 4,
+   "budget_inr": 25000,
+   "travelers": 2,
+   "needs_flight": false
+  }
+ },
+ {
+  "id": "q04",
+  "query": "Kashmir 7 day family trip for 4 from Mumbai, budget 1.5 lakh",
+  "gold": {
+   "origin": "Mumbai",
+   "destination": "Srinagar",
+   "days": 7,
+   "budget_inr": 150000,
+   "travelers": 4,
+   "needs_flight": false
+  }
+ },
+ {
+  "id": "q05",
+  "query": "Udaipur heritage weekend from Delhi under 15000",
+  "gold": {
+   "origin": "Delhi",
+   "destination": "Udaipur",
+   "days": 2,
+   "budget_inr": 15000,
+   "travelers": 1,
+   "needs_flight": false
+  }
+ },
+ {
+  "id": "q06",
+  "query": "3 day Jaipur trip from Delhi for 3 friends, 18000 total",
+  "gold": {
+   "origin": "Delhi",
+   "destination": "Jaipur",
+   "days": 3,
+   "budget_inr": 18000,
+   "travelers": 3,
+   "needs_flight": false
+  }
+ },
+ {
+  "id": "q07",
+  "query": "Goa 5 days from Bangalore, solo, 20k",
+  "gold": {
+   "origin": "Bangalore",
+   "destination": "Goa",
+   "days": 5,
+   "budget_inr": 20000,
+   "travelers": 1,
+   "needs_flight": false
+  }
+ },
+ {
+  "id": "q08",
+  "query": "Rishikesh 3 days adventure trip from Delhi in 8000",
+  "gold": {
+   "origin": "Delhi",
+   "destination": "Rishikesh",
+   "days": 3,
+   "budget_inr": 8000,
+   "travelers": 1,
+   "needs_flight": false
+  }
+ },
+ {
+  "id": "q09",
+  "query": "Leh Ladakh 8 days from Delhi for 2, budget 80000",
+  "gold": {
+   "origin": "Delhi",
+   "destination": "Leh",
+   "days": 8,
+   "budget_inr": 80000,
+   "travelers": 2,
+   "needs_flight": false
+  }
+ },
+ {
+  "id": "q10",
+  "query": "Varanasi 3 days spiritual trip from Kolkata under 12000",
+  "gold": {
+   "origin": "Kolkata",
+   "destination": "Varanasi",
+   "days": 3,
+   "budget_inr": 12000,
+   "travelers": 1,
+   "needs_flight": false
+  }
+ },
+ {
+  "id": "q11",
+  "query": "Shimla 4 days from Chandigarh for family of 4 in 30000",
+  "gold": {
+   "origin": "Chandigarh",
+   "destination": "Shimla",
+   "days": 4,
+   "budget_inr": 30000,
+   "travelers": 4,
+   "needs_flight": false
+  }
+ },
+ {
+  "id": "q12",
+  "query": "Munnar 4 days from Kochi couple 22000",
+  "gold": {
+   "origin": "Kochi",
+   "destination": "Munnar",
+   "days": 4,
+   "budget_inr": 22000,
+   "travelers": 2,
+   "needs_flight": false
+  }
+ },
+ {
+  "id": "q13",
+  "query": "Ooty 3 days from Bangalore for 2 under 15k",
+  "gold": {
+   "origin": "Bangalore",
+   "destination": "Ooty",
+   "days": 3,
+   "budget_inr": 15000,
+   "travelers": 2,
+   "needs_flight": false
+  }
+ },
+ {
+  "id": "q14",
+  "query": "Darjeeling 5 days from Kolkata solo 18000",
+  "gold": {
+   "origin": "Kolkata",
+   "destination": "Darjeeling",
+   "days": 5,
+   "budget_inr": 18000,
+   "travelers": 1,
+   "needs_flight": false
+  }
+ },
+ {
+  "id": "q15",
+  "query": "Amritsar 2 day trip from Jalandhar for 3 people 6000",
+  "gold": {
+   "origin": "Jalandhar",
+   "destination": "Amritsar",
+   "days": 2,
+   "budget_inr": 6000,
+   "travelers": 3,
+   "needs_flight": false
+  }
+ },
+ {
+  "id": "q16",
+  "query": "Hampi 3 days from Bangalore, 2 friends, 12000",
+  "gold": {
+   "origin": "Bangalore",
+   "destination": "Hampi",
+   "days": 3,
+   "budget_inr": 12000,
+   "travelers": 2,
+   "needs_flight": false
+  }
+ },
+ {
+  "id": "q17",
+  "query": "Andaman 6 days from Chennai for a couple, 90000",
+  "gold": {
+   "origin": "Chennai",
+   "destination": "Port Blair",
+   "days": 6,
+   "budget_inr": 90000,
+   "travelers": 2,
+   "needs_flight": false
+  }
+ },
+ {
+  "id": "q18",
+  "query": "Mcleodganj 4 days from Jalandhar solo in 7000",
+  "gold": {
+   "origin": "Jalandhar",
+   "destination": "McLeod Ganj",
+   "days": 4,
+   "budget_inr": 7000,
+   "travelers": 1,
+   "needs_flight": false
+  }
+ },
+ {
+  "id": "q19",
+  "query": "Pondicherry weekend from Chennai, 2 people, 10000",
+  "gold": {
+   "origin": "Chennai",
+   "destination": "Pondicherry",
+   "days": 2,
+   "budget_inr": 10000,
+   "travelers": 2,
+   "needs_flight": false
+  }
+ },
+ {
+  "id": "q20",
+  "query": "Agra 1 day trip from Delhi under 3000",
+  "gold": {
+   "origin": "Delhi",
+   "destination": "Agra",
+   "days": 1,
+   "budget_inr": 3000,
+   "travelers": 1,
+   "needs_flight": false
+  }
+ },
+ {
+  "id": "q21",
+  "query": "Coorg 3 days from Mysore family of 3, 20000",
+  "gold": {
+   "origin": "Mysore",
+   "destination": "Coorg",
+   "days": 3,
+   "budget_inr": 20000,
+   "travelers": 3,
+   "needs_flight": false
+  }
+ },
+ {
+  "id": "q22",
+  "query": "Spiti valley 9 days from Delhi for 2 in 60000",
+  "gold": {
+   "origin": "Delhi",
+   "destination": "Spiti",
+   "days": 9,
+   "budget_inr": 60000,
+   "travelers": 2,
+   "needs_flight": false
+  }
+ },
+ {
+  "id": "q23",
+  "query": "Mumbai to Lonavala 2 days for 4 friends 12000",
+  "gold": {
+   "origin": "Mumbai",
+   "destination": "Lonavala",
+   "days": 2,
+   "budget_inr": 12000,
+   "travelers": 4,
+   "needs_flight": false
+  }
+ },
+ {
+  "id": "q24",
+  "query": "Jaisalmer 4 days from Jaipur couple 25000",
+  "gold": {
+   "origin": "Jaipur",
+   "destination": "Jaisalmer",
+   "days": 4,
+   "budget_inr": 25000,
+   "travelers": 2,
+   "needs_flight": false
+  }
+ },
+ {
+  "id": "q25",
+  "query": "Kasol 4 days from Chandigarh solo 6000",
+  "gold": {
+   "origin": "Chandigarh",
+   "destination": "Kasol",
+   "days": 4,
+   "budget_inr": 6000,
+   "travelers": 1,
+   "needs_flight": false
+  }
+ },
+ {
+  "id": "q26",
+  "query": "Mysore 2 days from Bangalore for 2 under 7000",
+  "gold": {
+   "origin": "Bangalore",
+   "destination": "Mysore",
+   "days": 2,
+   "budget_inr": 7000,
+   "travelers": 2,
+   "needs_flight": false
+  }
+ },
+ {
+  "id": "q27",
+  "query": "Gangtok 6 days from Kolkata for 3, budget 45000",
+  "gold": {
+   "origin": "Kolkata",
+   "destination": "Gangtok",
+   "days": 6,
+   "budget_inr": 45000,
+   "travelers": 3,
+   "needs_flight": false
+  }
+ },
+ {
+  "id": "q28",
+  "query": "Nainital 3 days from Delhi couple, 14000",
+  "gold": {
+   "origin": "Delhi",
+   "destination": "Nainital",
+   "days": 3,
+   "budget_inr": 14000,
+   "travelers": 2,
+   "needs_flight": false
+  }
+ },
+ {
+  "id": "q29",
+  "query": "Hyderabad to Goa 4 days for 2 friends 24000",
+  "gold": {
+   "origin": "Hyderabad",
+   "destination": "Goa",
+   "days": 4,
+   "budget_inr": 24000,
+   "travelers": 2,
+   "needs_flight": false
+  }
+ },
+ {
+  "id": "q30",
+  "query": "Mussoorie 3 days from Dehradun solo 5000",
+  "gold": {
+   "origin": "Dehradun",
+   "destination": "Mussoorie",
+   "days": 3,
+   "budget_inr": 5000,
+   "travelers": 1,
+   "needs_flight": false
+  }
+ }
+]

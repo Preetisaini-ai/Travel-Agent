@@ -321,11 +321,11 @@ with st.sidebar:
                               help="Your session ID — keeps travel history across queries")
 
     st.markdown("<div class='sidebar-title'>Powered by</div>", unsafe_allow_html=True)
-    for tech in ["🔗 LangGraph", "🧠 Groq · LLaMA 3.3 70B", "🐘 PostgreSQL", "🔍 Tavily Search", "✈️ AviationStack"]:
+    for tech in ["🔗 LangGraph", "🧠 Groq · GPT-OSS 120B", "🐘 PostgreSQL", "🔍 Tavily Search", "✈️ AviationStack", "✅ Symbolic Verifier"]:
         st.markdown(f"<div class='sidebar-chip'>{tech}</div>", unsafe_allow_html=True)
 
     st.markdown("<div class='sidebar-title'>Agent Pipeline</div>", unsafe_allow_html=True)
-    for step in ["① Flight Agent", "② Hotel Agent", "③ Itinerary Agent", "④ Final Agent"]:
+    for step in ["① Planner Agent", "② Flight / Ground Transport Agent", "③ Hotel Agent", "④ Itinerary Agent", "⑤ Budget Verifier ↺", "⑥ Final Agent"]:
         st.markdown(f"<div class='sidebar-chip'>{step}</div>", unsafe_allow_html=True)
 
 # ── Hero ──────────────────────────────────────────────────────────────────────
@@ -337,7 +337,7 @@ st.markdown("""
     <div class="hero-content">
         <div class="hero-badge">✦ Multi-Agent AI System</div>
         <div class="hero-title">✈️ AI Travel Booking System</div>
-        <div class="hero-sub">Four specialized agents work together — searching flights, hotels, building an itinerary, and delivering your perfect trip plan.</div>
+        <div class="hero-sub">Specialized agents plan, search transport &amp; hotels, draft an itinerary — and a verifier checks every rupee against your budget before you see it.</div>
     </div>
 </div>
 """, unsafe_allow_html=True)
@@ -376,7 +376,7 @@ for qc, label in zip(qcols, QUICK):
             quick_fill = label
 
 user_query = st.text_area(
-    "",
+    "Trip description",
     value=quick_fill,
     placeholder="e.g. Plan a complete 5-day spiritual trip to Kedarnath from Delhi including transport, stays, and budget under ₹30,000",
     height=100,
@@ -387,7 +387,10 @@ generate = st.button("🚀  Generate My Travel Plan", use_container_width=True)
 
 # ── Agent pipeline ────────────────────────────────────────────────────────────
 AGENT_META = {
+    "planner_agent":   ("🧭", "Planner Agent"),
     "flight_agent":    ("✈️", "Flight Agent"),
+    "ground_transport_agent": ("🚌", "Ground Transport Agent"),
+    "budget_verifier": ("✅", "Budget Verifier"),
     "hotel_agent":     ("🏨", "Hotel Agent"),
     "itinerary_agent": ("🗓️", "Itinerary Agent"),
     "final_agent":     ("🧠", "Final Agent"),
@@ -399,7 +402,9 @@ if generate:
     else:
         config = {"configurable": {"thread_id": thread_id}}
         collected = {"flight_results": "", "hotel_results": "",
-                     "itinerary": "", "final_response": "", "llm_calls": 0}
+                     "itinerary": "", "final_response": "", "llm_calls": 0,
+                     "trip_summary": "", "transport_results": "", "verification_report": "",
+                     "passed": None, "agents_run": 0}
 
         st.markdown("---")
         st.markdown("<div class='sec-head'><span>🤖 Agent Pipeline — Live</span></div>",
@@ -420,8 +425,25 @@ if generate:
             for node_name, state_update in chunk.items():
                 icon, label = AGENT_META.get(node_name, ("🔧", node_name))
 
+                collected["agents_run"] += 1
                 with st.status(f"{icon}  {label}", state="complete", expanded=True):
-                    if node_name == "flight_agent":
+                    if node_name == "planner_agent":
+                        text = state_update.get("trip_summary", "")
+                        collected["trip_summary"] = text
+                        st.markdown(text or "_Could not parse the request._")
+
+                    elif node_name == "ground_transport_agent":
+                        text = state_update.get("transport_results", "")
+                        collected["transport_results"] = text
+                        st.markdown(text or "_No transport data returned._")
+
+                    elif node_name == "budget_verifier":
+                        text = state_update.get("verification_report", "")
+                        collected["verification_report"] = text
+                        collected["passed"] = state_update.get("verification", {}).get("passed")
+                        st.markdown(text or "_No verification report._")
+
+                    elif node_name == "flight_agent":
                         text = state_update.get("flight_results", "")
                         collected["flight_results"] = text
                         st.markdown(text or "_No flight data returned._")
@@ -447,9 +469,9 @@ if generate:
         # Metrics
         st.markdown(f"""
         <div class="metric-row">
-            <div class="metric-box"><div class="metric-val">4</div><div class="metric-lbl">Agents Run</div></div>
+            <div class="metric-box"><div class="metric-val">{collected['agents_run']}</div><div class="metric-lbl">Agent Steps</div></div>
             <div class="metric-box"><div class="metric-val">{collected['llm_calls']}</div><div class="metric-lbl">LLM Calls</div></div>
-            <div class="metric-box"><div class="metric-val">✅</div><div class="metric-lbl">Status</div></div>
+            <div class="metric-box"><div class="metric-val">{'✅' if collected['passed'] else '⚠️'}</div><div class="metric-lbl">Budget Check</div></div>
         </div>
         """, unsafe_allow_html=True)
 
@@ -457,8 +479,8 @@ if generate:
         if collected["final_response"]:
             st.markdown("<div class='sec-head'><span>🧠 Final Travel Plan</span></div>",
                         unsafe_allow_html=True)
-            st.markdown(f"<div class='final-card'>{collected['final_response']}</div>",
-                        unsafe_allow_html=True)
+            with st.container(border=True):  # plain markdown so tables render
+                st.markdown(collected["final_response"])
 
         # Save
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -473,8 +495,18 @@ if generate:
 
 ---
 
+## 🧭 Parsed Request
+{collected['trip_summary'] or 'N/A'}
+
+---
+
 ## ✈️ Flight Information
 {collected['flight_results'] or 'N/A'}
+
+---
+
+## 🚌 Ground Transport
+{collected['transport_results'] or 'N/A'}
 
 ---
 
@@ -485,6 +517,11 @@ if generate:
 
 ## 🗓️ Itinerary
 {collected['itinerary'] or 'N/A'}
+
+---
+
+## ✅ Verifier Report (last attempt)
+{collected['verification_report'] or 'N/A'}
 
 ---
 
@@ -504,4 +541,4 @@ if generate:
                                use_container_width=True)
         with info_col:
             st.markdown(f"<div class='save-bar'>📁 Auto-saved → <code>travel_plans/{filename}</code></div>",
-                        unsafe_allow_html=True)
+                        unsafe_allow_html=True)
